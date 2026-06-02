@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vuelto Inteligente</title>
+    
+    <!-- Configuración para que sea una Aplicación Web Instalable (PWA) -->
+    <link rel="manifest" href="data:application/manifest+json;base64,ewogICJkZWZhdWx0X2xvY2FsZSI6ICJlcyIsCiAgIm5hbWUiOiAiVnVlbHRvIEludGVsaWdlbnRlIiwKICAic3Rub3J0X25hbWUiOiAiVnVlbHRvIiwKICAiZGVzY3JpcHRpb24iOiAiQ2FsY3VsYWRvcmEgZGUgdnVlbHRvcyBwYXJhIG1vc3RyYWRvciIsCiAgInN0YXJ0X3VybCI6ICIuLyIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiI2Y1ZjdmYSIsCiAgInRoZW1lX2NvbG9yIjogIiMxZTNkNTkiLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJkYXRhOmltYWdlL3N2Zyt4bWw7YmFzZTY0LFBITjJaeUI0Yld4dWN6MXdZWFIwYURwaFpDNXpkV0p0WlhScGJtY29KeTFsWlhOdFpXNWpaVzUwSWp0bWFXeHNQUzEwY21WbFpYTW9KeTFwYm1kcGJtY09KeTF3WVhSMGFEcGhaQzV6ZFdKdFpYUnBibWNvSnlKallYSnVZVzFwYm1jb0p5SmlZV1JsSWp0bFpYTW9KeTFrWVhSaFBTMTFjbWw2Y3lJN1BITm9ZVzVsUGp3dmMzWm5QZ289IiwKICAgICAgInNpemVzIjogIjUxMng1MTIiLAogICAgIjEydHlwZSI6ICJpbWFnZS9zdmcreG1sIiwKICAgICAgInB1cnBvc2UiOiAiYW55IG1hc2thYmxlIiwKICAgIH0KICBdCn0=">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#1e3d59">
+
+    <style>
+        :root {
+            --primary: #1e3d59;
+            --accent: #ff6e40;
+            --bg: #f5f7fa;
+            --card: #ffffff;
+            --text: #17252a;
+            --success: #17b978;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 12px;
+            display: flex;
+            justify-content: center;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .app-container {
+            max-width: 420px;
+            width: 100%;
+            background: var(--card);
+            padding: 20px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            box-sizing: border-box;
+            margin-top: 10px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            margin: 0;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .header p {
+            font-size: 12px;
+            color: #666;
+            margin: 4px 0 0 0;
+        }
+
+        #install-banner {
+            background: #e0f2fe;
+            border: 1.5px solid #7dd3fc;
+            padding: 12px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        #install-banner span {
+            font-size: 13px;
+            font-weight: 600;
+            color: #0369a1;
+        }
+
+        #install-banner button {
+            background: #0284c7;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper .currency {
+            position: absolute;
+            left: 16px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #a0aec0;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 14px 16px 14px 54px;
+            font-size: 24px;
+            font-weight: 700;
+            border: 2.5px solid #e2e8f0;
+            border-radius: 16px;
+            background: #f8fafc;
+            color: var(--primary);
+            box-sizing: border-box;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #fff;
+        }
+
+        .grid-billetes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn-money {
+            background: #f1f5f9;
+            color: var(--primary);
+            border: 2px solid #e2e8f0;
+            padding: 14px 4px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 16px;
+            cursor: pointer;
+        }
+
+        .btn-money.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(30, 61, 89, 0.25);
+        }
+
+        .btn-clear {
+            background: #fee2e2;
+            color: #ef4444;
+            border-color: #fca5a5;
+        }
+
+        .result-section {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 16px;
+            border: 2px dashed #e2e8f0;
+            display: none;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 15px;
+        }
+
+        .badge-normal {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .divider {
+            height: 2px;
+            background: #e2e8f0;
+            margin: 12px 0;
+        }
+
+        .truco-container {
+            background: #fff;
+            border-radius: 14px;
+            padding: 12px;
+            border-left: 5px solid var(--accent);
+        }
+
+        .truco-title {
+            font-weight: 800;
+            color: var(--accent);
+            font-size: 13px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .truco-text {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .highlight-pedir {
+            color: #ef4444;
+            font-weight: 700;
+            background: #fee2e2;
+            padding: 1px 5px;
+            border-radius: 4px;
+        }
+
+        .highlight-vuelto {
+            color: #10b981;
+            font-weight: 700;
+            background: #d1fae5;
+            padding: 1px 5px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div id="install-banner">
+        <span>¿Instalar en tu pantalla?</span>
+        <button id="btn-install-now">INSTALAR</button>
+    </div>
+
+    <div class="header">
+        <h1>🇧🇴 Vuelto Inteligente</h1>
+        <p>Caja rápida para fotocopiadoras</p>
+    </div>
+
+    <div class="input-group">
+        <label for="costo">¿Cuánto debe pagar?</label>
+        <div class="input-wrapper">
+            <span class="currency">Bs.</span>
+            <input type="number" id="costo" pattern="[0-9]*" inputmode="numeric" placeholder="0" oninput="calcular()">
+        </div>
+    </div>
+
+    <div class="input-group">
+        <label>¿Con cuánto paga?</label>
+        <div class="grid-billetes">
+            <button class="btn-money" onclick="selectBillete(10, this)">10</button>
+            <button class="btn-money" onclick="selectBillete(20, this)">20</button>
+            <button class="btn-money" onclick="selectBillete(50, this)">50</button>
+            <button class="btn-money" onclick="selectBillete(100, this)">100</button>
+            <button class="btn-money" onclick="selectBillete(200, this)">200</button>
+            <button class="btn-money btn-clear" onclick="limpiar()">Borrar</button>
+        </div>
+    </div>
+
+    <div class="result-section" id="box-resultados">
+        <div class="result-row">
+            <span>Vuelto normal:</span>
+            <span class="badge-normal" id="txt-vuelto-normal">0 Bs.</span>
+        </div>
+        <div id="box-trucos"></div>
+    </div>
+</div>
+
+<script>
+    let billeteElegido = 0;
+    let deferredPrompt;
+
+    // Detectar si Chrome permite la instalación nativa
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        document.getElementById('install-banner').style.display = 'flex';
+    });
+
+    document.getElementById('btn-install-now').addEventListener('click', async () => {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            const { outcome } = await deferredPrompt.userChoice;
+            if (outcome === 'accepted') {
+                document.getElementById('install-banner').style.display = 'none';
+            }
+            deferredPrompt = null;
+        }
+    });
+
+    function selectBillete(valor, elemento) {
+        document.querySelectorAll('.btn-money').forEach(b => b.classList.remove('selected'));
+        elemento.classList.add('selected');
+        billeteElegido = valor;
+        calcular();
+    }
+
+    function limpiar() {
+        document.getElementById('costo').value = '';
+        document.querySelectorAll('.btn-money').forEach(b => b.classList.remove('selected'));
+        document.getElementById('box-resultados').style.display = 'none';
+        billeteElegido = 0;
+    }
+
+    function calcular() {
+        const costo = parseFloat(document.getElementById('costo').value);
+        const pago = billeteElegido;
+        const boxResultados = document.getElementById('box-resultados');
+        const boxTrucos = document.getElementById('box-trucos');
+
+        if (isNaN(costo) || pago === 0 || costo <= 0) {
+            boxResultados.style.display = 'none';
+            return;
+        }
+
+        boxResultados.style.display = 'block';
+
+        if (pago < costo) {
+            document.getElementById('txt-vuelto-normal').innerText = "Incompleto";
+            boxTrucos.innerHTML = `<div class="divider"></div><div style="color:#ef4444; font-weight:700; text-align:center;">⚠️ Falta dinero.</div>`;
+            return;
+        }
+
+        const cambioNormal = pago - costo;
+        document.getElementById('txt-vuelto-normal').innerText = cambioNormal + " Bs.";
+
+        let residuo = cambioNormal % 10;
+        let trucoHTML = "";
+
+        if (residuo === 0) {
+            trucoHTML = `<div class="divider"></div><div style="color:#10b981; font-weight:700; text-align:center;">✅ Vuelto redondo en billetes.</div>`;
+        } else {
+            trucoHTML = `<div class="divider"></div><div class="truco-container"><div class="truco-title">💡 Truco de Caja</div><div class="truco-text">`;
+
+            if (residuo === 5) {
+                trucoHTML += `Pídele <span class="highlight-pedir">5 Bs.</span> sueltos.<br>Das de vuelto: <span class="highlight-vuelto">${cambioNormal - 5} Bs.</span>`;
+            } else if (residuo < 5) {
+                trucoHTML += `• Pídele <span class="highlight-pedir">${residuo} Bs.</span> para darle <span class="highlight-vuelto">${cambioNormal - residuo} Bs.</span><br>• O pídele <span class="highlight-pedir">${5 - residuo} Bs.</span> para darle <span class="highlight-vuelto">${cambioNormal + (5 - residuo)} Bs.</span>`;
+            } else {
+                trucoHTML += `• Pídele <span class="highlight-pedir">${residuo - 5} Bs.</span> para darle <span class="highlight-vuelto">${cambioNormal - (residuo - 5)} Bs.</span><br>• O pídele <span class="highlight-pedir">${10 - residuo} Bs.</span> para darle <span class="highlight-vuelto">${cambioNormal + (10 - residuo)} Bs.</span>`;
+            }
+            trucoHTML += `</div></div>`;
+        }
+        boxTrucos.innerHTML = trucoHTML;
+    }
+
+    // Registrar Service Worker obligatorio para activar la instalación de Chrome
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+            const swContent = `
+                self.addEventListener('install', function(e) { self.skipWaiting(); });
+                self.addEventListener('activate', function(e) { e.waitUntil(self.clients.claim()); });
+                self.addEventListener('fetch', function(e) { e.respondWith(fetch(e.request).catch(() => { return; })); });
+            `;
+            const blob = new Blob([swContent], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(blob);
+            navigator.serviceWorker.register(swUrl).then(function() {
+                console.log('Caja lista para trabajar de forma local o en la nube.');
+            });
+        });
+    }
+</script>
+</body>
+</html>
